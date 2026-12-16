@@ -8,6 +8,10 @@ __pycache__/
 # Кэш инструментов
 .pytest_cache/
 .ruff_cache/
+.mypy_cache/
 
 # Файлы окружения (не коммитить)
 .env
+
+# Файлы сборки
+dist/

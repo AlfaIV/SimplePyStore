@@ -14,6 +14,13 @@ uv run ruff check .
 uv run mypy .
 ```
 
+Сбока образа Docker и запуск его
+
+```bash
+docker build -t alt:test -f .\docker\PyService.dockerfile . 
+docker run -it --name alt-dev  alt:test bash
+```
+
 ## Технические требования
 
 * MariaDB\Postgress
