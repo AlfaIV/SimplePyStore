@@ -1,0 +1,33 @@
+name: CI
+ 
+on: [push, pull_request]
+ 
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.12"]
+ 
+    steps:
+      - uses: actions/checkout@v4
+ 
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "latest"
+ 
+      - name: Set up Python ${{ matrix.python-version }}
+        run: uv python install ${{ matrix.python-version }}
+ 
+      - name: Install dependencies
+        run: uv sync --all-extras --dev
+ 
+      - name: Run ruff
+        run: uv run ruff check .
+ 
+      - name: Run mypy
+        run: uv run mypy src/
+ 
+      - name: Build
+        run: uv build
