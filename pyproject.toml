@@ -7,7 +7,9 @@ authors = [
     { name = "alfaiv", email = "alfaiv@yandex.ru" }
 ]
 requires-python = ">=3.8"
-dependencies = []
+dependencies = [
+    "fastapi[standard]>=0.124.4",
+]
 
 [project.scripts]
 simplepystore = "simplepystore:main"
