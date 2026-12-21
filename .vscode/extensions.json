@@ -1,0 +1,13 @@
+{
+    "recommendations": [
+        "ms-python.vscode-pylance",
+        "ms-python.pylint",
+        "ms-vscode-remote.remote-containers",
+        "ms-python.python",
+        "ms-python.debugpy",
+        "ms-python.vscode-python-envs",
+        "streetsidesoftware.code-spell-checker-russian",
+        "ms-python.mypy-type-checker",
+        "streetsidesoftware.code-spell-checker"
+    ]
+}
