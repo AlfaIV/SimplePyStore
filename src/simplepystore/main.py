@@ -1,7 +1,6 @@
 from fastapi import FastAPI
 
-app = FastAPI()
+from simplepystore.presentation import api as goodsApi
 
-@app.get("/")
-async def root():
-    return  {"Hello"}
+app = FastAPI()
+app.include_router(goodsApi.router)

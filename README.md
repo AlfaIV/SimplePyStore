@@ -18,7 +18,9 @@ uv run mypy .
 
 ```bash
 docker build -t alt:test -f .\docker\PyService.dockerfile . 
-docker run -it --name alt-dev  alt:test bash
+docker run -v .:/simplestore -it --name alt-dev  alt:test bash
+docker start -it alt-dev bash
+docker exec -it alt-dev bash 
 ```
 
 ## Технические требования
@@ -28,3 +30,7 @@ docker run -it --name alt-dev  alt:test bash
 * FastAPI Python
 * ALT Linux
 * Nginx
+
+python3.8.exe -m uv run fastapi dev .\src\simplepystore\main.py
+python3.8.exe -m uv run ruff check . --fix
+python3.8.exe -m uv run ruff format .
